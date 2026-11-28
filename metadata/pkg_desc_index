@@ -276,6 +276,7 @@ dev-python/h2 3.2.0-r202: HTTP/2 State-Machine based protocol implementation
 dev-python/h5py 2.10.0-r202: Simple Python interface to HDF5 files
 dev-python/hacking 2.0.0-r201: A client for the OpenStack Nova API
 dev-python/happydoc 3.1-r6: Tool for extracting documentation from Python source code
+dev-python/hatch 1.18.2: Modern, extensible Python project management
 dev-python/hcluster 0.2.0-r4: Python hierarchical clustering package for Scipy
 dev-python/hcs-utils 2.0-r2: A library containing some useful snippets
 dev-python/healpy 1.13.0-r4: Python wrapper for healpix
