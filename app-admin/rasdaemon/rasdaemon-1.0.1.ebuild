@@ -41,10 +41,6 @@ RDEPEND="
 "
 BDEPEND="sys-devel/gettext"
 
-PATCHES=(
-	"${FILESDIR}"/rasdaemon-1.0.0-systemd.patch
-)
-
 pkg_setup() {
 	linux-info_pkg_setup
 	local CONFIG_CHECK="~ACPI_EXTLOG ~DEBUG_FS"
@@ -90,7 +86,6 @@ src_configure() {
 src_install() {
 	meson_src_install
 	python_optimize
-	rm "${ED}"/etc/ras/dimm_labels.d/meson.build || die
 
 	keepdir "/var/lib/${PN}"
 
