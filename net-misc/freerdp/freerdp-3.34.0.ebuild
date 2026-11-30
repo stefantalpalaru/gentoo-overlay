@@ -17,7 +17,7 @@ VERIFY_SIG_OPENPGP_KEY_PATH="/usr/share/openpgp-keys/akallabeth.asc"
 LICENSE="Apache-2.0"
 SLOT="3"
 KEYWORDS="~alpha ~amd64 ~arm ~arm64 ~loong ~ppc ~ppc64 ~riscv ~x86"
-IUSE="aad alsa aom camera cpu_flags_arm_neon +client cups debug +ffmpeg +fuse gstreamer +icu jpeg kerberos openh264 pulseaudio sdl sdl3 server smartcard systemd test usb valgrind wayland X xinerama xv"
+IUSE="aad alsa aom camera cpu_flags_arm_neon +client cups debug +ffmpeg +fuse gstreamer +icu jpeg kerberos openh264 pulseaudio sdl sdl3 sdlaudio server smartcard systemd test usb valgrind wayland X xinerama xv"
 RESTRICT="!test? ( test )"
 
 BDEPEND+="
@@ -28,9 +28,9 @@ BDEPEND+="
 COMMON_DEPEND="
 	dev-libs/openssl:0=
 	virtual/zlib:=
-	aad? ( dev-libs/jansson )
-	alsa? ( media-libs/alsa-lib )
-	aom? ( media-libs/libaom )
+	aad? ( dev-libs/jansson:= )
+	alsa? ( media-libs/alsa-lib:= )
+	aom? ( media-libs/libaom:= )
 	cups? ( net-print/cups )
 	usb? (
 		virtual/libudev:0=
@@ -39,12 +39,12 @@ COMMON_DEPEND="
 		virtual/libusb:1=
 	)
 	X? (
-		x11-libs/libXcursor
-		x11-libs/libXext
-		x11-libs/libXi
-		x11-libs/libXrender
-		xinerama? ( x11-libs/libXinerama )
-		xv? ( x11-libs/libXv )
+		x11-libs/libXcursor:=
+		x11-libs/libXext:=
+		x11-libs/libXi:=
+		x11-libs/libXrender:=
+		xinerama? ( x11-libs/libXinerama:= )
+		xv? ( x11-libs/libXv:= )
 	)
 	ffmpeg? ( media-video/ffmpeg:0= )
 	!ffmpeg? (
@@ -52,46 +52,46 @@ COMMON_DEPEND="
 	)
 	fuse? ( sys-fs/fuse:3= )
 	gstreamer? (
-		media-libs/gstreamer:1.0
-		media-libs/gst-plugins-base:1.0
-		X? ( x11-libs/libXrandr )
+		media-libs/gstreamer:1.0=
+		media-libs/gst-plugins-base:1.0=
+		X? ( x11-libs/libXrandr:= )
 	)
 	icu? ( dev-libs/icu:0= )
 	jpeg? ( media-libs/libjpeg-turbo:0= )
 	kerberos? ( virtual/krb5 )
 	openh264? ( media-libs/openh264:0= )
-	pulseaudio? ( media-libs/libpulse )
+	pulseaudio? ( media-libs/libpulse:= )
 	server? (
 		X? (
-			x11-libs/libXcursor
-			x11-libs/libXdamage
-			x11-libs/libXext
-			x11-libs/libXfixes
-			x11-libs/libXrandr
-			x11-libs/libXtst
-			xinerama? ( x11-libs/libXinerama )
+			x11-libs/libXcursor:=
+			x11-libs/libXdamage:=
+			x11-libs/libXext:=
+			x11-libs/libXfixes:=
+			x11-libs/libXrandr:=
+			x11-libs/libXtst:=
+			xinerama? ( x11-libs/libXinerama:= )
 		)
 	)
-	smartcard? ( sys-apps/pcsc-lite )
+	smartcard? ( sys-apps/pcsc-lite:= )
 	systemd? ( sys-apps/systemd:0= )
 	client? (
-		camera? ( media-libs/libv4l )
+		camera? ( media-libs/libv4l:= )
 		sdl? (
-			media-libs/libsdl2[haptic(+),joystick(+),sound(+),video(+)]
-			media-libs/sdl2-ttf
+			media-libs/libsdl2:=[haptic(+),joystick(+),sound(+),video(+)]
+			media-libs/sdl2-ttf:=
 		)
 		sdl3? (
-			media-libs/libsdl3
-			media-libs/sdl3-ttf
+			media-libs/libsdl3:=
+			media-libs/sdl3-ttf:=
 		)
 		wayland? (
-			dev-libs/wayland
-			x11-libs/libxkbcommon
+			dev-libs/wayland:=
+			x11-libs/libxkbcommon:=
 		)
 	)
 	X? (
-		x11-libs/libX11
-		x11-libs/libxkbfile
+		x11-libs/libX11:=
+		x11-libs/libxkbfile:=
 	)
 "
 DEPEND="${COMMON_DEPEND}
@@ -104,7 +104,7 @@ RDEPEND="${COMMON_DEPEND}
 	!net-misc/freerdp:0
 	client? ( !net-misc/freerdp:2[client] )
 	server? ( !net-misc/freerdp:2[server] )
-	smartcard? ( app-crypt/p11-kit )
+	smartcard? ( app-crypt/p11-kit:= )
 "
 
 option() {
@@ -129,48 +129,50 @@ src_configure() {
 		# https://bugs.gentoo.org/927037
 		-DCMAKE_INTERPROCEDURAL_OPTIMIZATION=OFF
 
-		-DCHANNEL_URBDRC=$(option usb)
 		-DCHANNEL_RDPECAM_CLIENT=$(option_client camera)
+		-DCHANNEL_URBDRC=$(option usb)
 		-DWITH_AAD=$(option aad)
-		-DWITH_JSON_DISABLED=$(option !aad)
-		-DWITH_JANSSON_REQUIRED=$(option aad)
 		-DWITH_ALSA=$(option alsa)
 		-DWITH_AOM=$(option aom)
+		-DWITH_CAIRO=$(option !ffmpeg)
 		-DWITH_CCACHE=OFF
 		-DWITH_CLIENT=$(option client)
 		-DWITH_CLIENT_SDL2=$(option_client sdl)
 		-DWITH_CLIENT_SDL3=$(option_client sdl3)
-		-DWITH_SAMPLE=OFF
 		-DWITH_CUPS=$(option cups)
 		-DWITH_DEBUG_ALL=$(option debug)
-		-DWITH_VERBOSE_WINPR_ASSERT=$(option debug)
-		-DWITH_MANPAGES=ON
+		-DWITH_DSP_FFMPEG=$(option ffmpeg)
 		-DWITH_FFMPEG=$(option ffmpeg)
 		-DWITH_FREERDP_DEPRECATED_COMMANDLINE=ON
-		-DWITH_SWSCALE=$(option ffmpeg)
-		-DWITH_CAIRO=$(option !ffmpeg)
-		-DWITH_DSP_FFMPEG=$(option ffmpeg)
 		-DWITH_FUSE=$(option fuse)
+		-DWITH_GFX_AV2=OFF
 		-DWITH_GSTREAMER_1_0=$(option gstreamer)
+		-DWITH_JANSSON_REQUIRED=$(option aad)
 		-DWITH_JPEG=$(option jpeg)
+		-DWITH_JSON_DISABLED=$(option !aad)
 		-DWITH_KRB5=$(option kerberos)
+		-DWITH_LIBSYSTEMD=$(option systemd)
+		-DWITH_MANPAGES=ON
 		-DWITH_NEON=$(option cpu_flags_arm_neon)
 		-DWITH_OPENH264=$(option openh264)
 		-DWITH_OSS=OFF
 		-DWITH_PCSC=$(option smartcard)
 		-DWITH_PKCS11=$(option smartcard)
 		-DWITH_PULSE=$(option pulseaudio)
+		-DWITH_SAMPLE=OFF
 		-DWITH_SERVER=$(option server)
-		-DWITH_LIBSYSTEMD=$(option systemd)
+		-DWITH_SDL_AUDIO=$(option sdlaudio)
+		-DWITH_SWSCALE=$(option ffmpeg)
 		-DWITH_UNICODE_BUILTIN=$(option !icu)
 		-DWITH_VALGRIND_MEMCHECK=$(option valgrind)
+		-DWITH_VERBOSE_WINPR_ASSERT=$(option debug)
+		-DWITH_WAYLAND=$(option_client wayland)
+		-DWITH_WEBVIEW=OFF
+		-DWITH_WINPR_TOOLS=$(option server)
 		-DWITH_X11=$(option X)
 		-DWITH_XINERAMA=$(option xinerama)
 		-DWITH_XV=$(option xv)
 		-DWITH_YUV=OFF
-		-DWITH_WAYLAND=$(option_client wayland)
-		-DWITH_WEBVIEW=OFF
-		-DWITH_WINPR_TOOLS=$(option server)
 	)
 	cmake_src_configure
 }

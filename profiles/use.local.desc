@@ -504,6 +504,7 @@ net-misc/freerdp:client - Build client binaries
 net-misc/freerdp:fuse - Clipboard with FUSE file copy support
 net-misc/freerdp:openh264 - Enable H.264 support using media-libs/openh264
 net-misc/freerdp:sdl3 - Build SDL3 client
+net-misc/freerdp:sdlaudio - Enable SDL audio
 net-misc/freerdp:server - Build server binaries
 net-misc/megasync:dolphin - Build a plugin for Dolphin
 net-misc/megasync:mediainfo - Use media-libs/libmediainfo to determine media properties
