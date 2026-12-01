@@ -6,10 +6,10 @@ EAPI=8
 inherit cmake-multilib flag-o-matic
 
 DESCRIPTION="Scalable Video Technology for AV1 (SVT-AV1 Encoder and Decoder)"
-HOMEPAGE="https://gitlab.com/AOMediaCodec/SVT-AV1"
-SRC_URI="https://gitlab.com/AOMediaCodec/SVT-AV1/-/archive/v${PV}/SVT-AV1-v${PV}.tar.bz2 -> ${P}.tar.bz2
+HOMEPAGE="https://github.com/AOMediaCodec/SVT-AV1"
+SRC_URI="https://github.com/AOMediaCodec/SVT-AV1/archive/refs/tags/v${PV}.tar.gz -> ${P}.tar.gz
 		pgo? ( https://media.xiph.org/video/derf/y4m/stefan_sif.y4m )"
-S="${WORKDIR}/SVT-AV1-v${PV}"
+S="${WORKDIR}/SVT-AV1-${PV}"
 
 # Also see "Alliance for Open Media Patent License 1.0"
 LICENSE="BSD-2 Apache-2.0 BSD ISC LGPL-2.1+ MIT"
