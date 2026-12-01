@@ -23,16 +23,16 @@ RESTRICT="
 "
 
 DEPEND="
-	chplvis? ( x11-libs/fltk )
-	dev-lang/perl
-	dev-libs/gmp
-	dev-libs/jemalloc
+	chplvis? ( x11-libs/fltk:= )
+	dev-lang/perl:=
+	dev-libs/gmp:=
+	dev-libs/jemalloc:=
 	$(llvm_gen_dep '
 		llvm-core/clang:${LLVM_SLOT}
 		llvm-core/llvm:${LLVM_SLOT}
 	')
-	protobuf? ( dev-libs/protobuf )
-	sys-libs/libunwind
+	protobuf? ( dev-libs/protobuf:= )
+	sys-libs/libunwind:=
 	vim-syntax? ( app-vim/chapel-syntax )
 "
 RDEPEND="${DEPEND}"
