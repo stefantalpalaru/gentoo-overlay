@@ -43,7 +43,7 @@ dev-java/jna 5.13.0-r1: Java Native Access
 dev-lang/chapel 2.10.0-r1: Chapel programming language compiler
 dev-lang/nim 1.0.10-r101 1.2.18-r101 1.4.8-r101 1.6.20-r100 2.0.16-r100 2.2.14-r100 2.4.2-r100 9999-r16: compiled, garbage-collected systems programming language
 dev-lang/pony 0.78.2: Compiler for the Pony language
-dev-lang/python 2.7.18_p116: An interpreted, interactive, object-oriented programming language
+dev-lang/python 2.7.18_p117 3.10.22-r1 3.11.18-r1: An interpreted, interactive, object-oriented programming language
 dev-lang/python-exec 2.4.10-r101: Python script wrapper
 dev-lang/tauthon 2.8.5-r7 9999-r7: Python 2.7 fork with new syntax, builtins, and libraries backported from Python3
 dev-libs/boost 1.90.0-r1 1.91.0-r2: Boost Libraries for C++
@@ -881,7 +881,7 @@ media-fonts/breeze-sans 20170821-r5: humanist sans-serif typeface designed by Da
 media-fonts/ipamonafont 1.0.8-r2: Hacked version of IPA fonts, which is suitable for browsing 2ch
 media-gfx/GTS 2.5.1-r1: scanning tool developed by Studio Ghibli
 media-gfx/ansel 4.0.0_pre20260624 9999-r7: Darktable 4.0 fork
-media-gfx/blender 4.5.17 5.2.5 5.3.0: 3D Creation/Animation/Publishing System
+media-gfx/blender 4.5.17 5.2.5-r1 5.3.0-r1: 3D Creation/Animation/Publishing System
 media-gfx/displaycal 3.8.9.3-r5: Display calibration and characterization powered by Argyll CMS
 media-gfx/exiv2 0.27.6-r2: EXIF, IPTC and XMP metadata C++ library and command line utility
 media-gfx/fbcat 0.5.2-r1: utility that takes a screenshot using the framebuffer device

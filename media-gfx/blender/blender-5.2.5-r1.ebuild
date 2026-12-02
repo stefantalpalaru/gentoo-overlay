@@ -116,6 +116,7 @@ RDEPEND="${PYTHON_DEPS}
 	media-libs/libsamplerate:=
 	media-libs/meshoptimizer:=
 	>=media-libs/openimageio-2.5.6.0:=
+	media-libs/rubberband:=
 	sys-libs/zlib:=
 	virtual/glu
 	virtual/libintl

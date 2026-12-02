@@ -118,6 +118,7 @@ RDEPEND="${PYTHON_DEPS}
 	media-libs/meshoptimizer:=
 	>=media-libs/openimageio-2.5.6.0:=
 	media-libs/opentimelineio:=
+	media-libs/rubberband:=
 	sys-apps/hwloc:=
 	sys-libs/zlib:=
 	virtual/glu
