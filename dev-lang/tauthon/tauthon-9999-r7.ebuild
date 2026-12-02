@@ -244,7 +244,7 @@ src_compile() {
 	fi
 	export par_arg
 
-	emake EXTRATESTOPTS="${par_arg} -uall,-audio -x test_bdb -x test_distutils -x test_ftplib -x test_runpy -x test_test_support -x test_socket"
+	emake EXTRATESTOPTS="${par_arg} -uall,-audio -x test_bdb -x test_distutils -x test_ftplib -x test_runpy -x test_test_support -x test_socket -x test_argparse"
 
 	# Restore saved value from above.
 	local -x PYTHONDONTWRITEBYTECODE=${_PYTHONDONTWRITEBYTECODE}
@@ -267,7 +267,7 @@ src_test() {
 	cd "${BUILD_DIR}" || die
 
 	# Skip failing tests.
-	local skipped_tests="distutils gdb curses xpickle bdb runpy minidom xml_etree xml_etree_c ssl argparse ftplib imaplib urllib2_localnet"
+	local skipped_tests="distutils gdb curses xpickle bdb runpy minidom xml_etree xml_etree_c argparse imaplib urllib2_localnet"
 
 	for test in ${skipped_tests}; do
 		mv "${S}"/Lib/test/test_${test}.py "${T}"
