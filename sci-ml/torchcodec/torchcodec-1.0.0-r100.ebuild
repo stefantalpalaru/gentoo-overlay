@@ -11,8 +11,8 @@ DISTUTILS_EXT=1
 inherit cuda cuda-extra distutils-r1
 
 DESCRIPTION="Media decoding and encoding for PyTorch: videos, images, and audio"
-HOMEPAGE="https://github.com/pytorch/torchcodec"
-SRC_URI="https://github.com/pytorch/torchcodec/archive/v${PV}.tar.gz -> ${P}.gh.tar.gz"
+HOMEPAGE="https://github.com/meta-pytorch/torchcodec"
+SRC_URI="https://github.com/meta-pytorch/torchcodec/archive/v${PV}.tar.gz -> ${P}.gh.tar.gz"
 LICENSE="BSD"
 SLOT="0"
 KEYWORDS="~amd64"
