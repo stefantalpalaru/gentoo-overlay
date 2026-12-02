@@ -97,7 +97,7 @@ src_prepare() {
 		"${FILESDIR}"/python-2.7.18-PGO.patch
 		"${FILESDIR}"/python-2.7.18-configure-implicit.patch
 		"${FILESDIR}"/python-2.7.18-gcc-14.patch
-		"${FILESDIR}"/python-2.7.18-openssl-4.patch
+		"${FILESDIR}"/python-2.7.18-fix-compiling-with-openssl-4.patch
 	)
 
 	default
@@ -273,7 +273,7 @@ src_compile() {
 	fi
 	export par_arg
 
-	emake EXTRATESTOPTS="${par_arg} -uall,-audio -x test_distutils -x test_ftplib -x test_bdb -x test_runpy -x test_test_support -x test_socket -x test_codecmaps_kr"
+	emake EXTRATESTOPTS="${par_arg} -uall,-audio -x test_distutils -x test_bdb -x test_runpy -x test_test_support -x test_socket -x test_codecmaps_kr -x test_gdb -x test_ftplib -x test_ssl"
 
 	# Restore saved value from above.
 	local -x PYTHONDONTWRITEBYTECODE=${_PYTHONDONTWRITEBYTECODE}
@@ -298,7 +298,7 @@ src_test() {
 	# Skip failing tests.
 	# A security patch in the Gentoo patchset broke test.test_codecmaps_jp.TestEUCJISX0213Map and test.test_codecmaps_jp.TestEUCJPCOMPATMap.
 	# Another security patch broke urllib2 tests by assuming that dicts are ordered by default, as in Python-3.7
-	local skipped_tests="distutils gdb curses xpickle bdb runpy minidom xml_etree xml_etree_c codecmaps_jp urllib2 urllib2net urllibnet ssl ftplib imaplib urllib2_localnet argparse"
+	local skipped_tests="distutils gdb curses xpickle bdb runpy minidom xml_etree xml_etree_c codecmaps_jp urllib2 urllib2net urllibnet imaplib urllib2_localnet argparse ftplib ssl"
 
 	for test in ${skipped_tests}; do
 		mv "${S}"/Lib/test/test_${test}.py "${T}"
