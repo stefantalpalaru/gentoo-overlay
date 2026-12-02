@@ -1,0 +1,19 @@
+diff '--color=auto' -ur gmic-d7d9b0f80662f7cfb1271b05e64008acc65a4de2.orig/CMakeLists.txt gmic-d7d9b0f80662f7cfb1271b05e64008acc65a4de2/CMakeLists.txt
+--- gmic-d7d9b0f80662f7cfb1271b05e64008acc65a4de2.orig/CMakeLists.txt	2026-12-02 18:04:23.890139976 +0100
++++ gmic-d7d9b0f80662f7cfb1271b05e64008acc65a4de2/CMakeLists.txt	2026-12-02 18:07:42.170178135 +0100
+@@ -333,15 +333,6 @@
+ 
+   gmic_apply_common_deps(gmic)
+ 
+-  if(NOT ${CMAKE_BUILD_TYPE_LOWER} STREQUAL "debug")
+-    find_program(STRIP_TOOL strip)
+-    if(STRIP_TOOL)
+-      add_custom_command(TARGET gmic POST_BUILD
+-        COMMAND ${STRIP_TOOL} $<TARGET_FILE:gmic>
+-        COMMENT "Stripping gmic binary (like 'strip gmic' in the Makefile)"
+-      )
+-    endif()
+-  endif()
+ 
+   install(TARGETS gmic
+     RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"

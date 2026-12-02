@@ -4,8 +4,8 @@
 EAPI=8
 CMAKE_MAKEFILE_GENERATOR="emake"
 CMAKE_BUILD_TYPE=Release
-GMIC_COMMIT="dbd46cb141583381d13fa1de5edf1e90f639151e"
-GMIC_QT_COMMIT="761ae5d48b5075541ffb39193c666c18268f3583"
+GMIC_COMMIT="d7d9b0f80662f7cfb1271b05e64008acc65a4de2"
+GMIC_QT_COMMIT="2954d62c16d313fcbe3a4028c6d548f1d9424e70"
 GMIC_QT_URI="https://github.com/GreycLab/gmic-qt/archive/${GMIC_QT_COMMIT}.tar.gz -> gmic-qt-${GMIC_QT_COMMIT}.gh.tar.gz"
 
 inherit cmake flag-o-matic qmake-utils shell-completion toolchain-funcs
@@ -69,6 +69,10 @@ DEPEND="${COMMON_DEPEND}
 
 GMIC_QT_DIR="gmic-qt-${GMIC_QT_COMMIT}"
 
+PATCHES=(
+	"${FILESDIR}"/gmic-4.1.0-strip.patch
+)
+
 pkg_pretend() {
 	if use openmp; then
 		tc-check-openmp
@@ -88,9 +92,7 @@ src_prepare() {
 			../${GMIC_QT_DIR}/CMakeLists.txt || die "sed failed"
 		local S="${WORKDIR}/${GMIC_QT_DIR}"
 		cd ../${GMIC_QT_DIR}
-		patch -p1 -i "${FILESDIR}/gmic-3.1.6-stripping.patch" || die
-		patch -p1 -i "${FILESDIR}/gmic-3.2.0-system-gmic.patch" || die
-		patch -p1 -i "${FILESDIR}/gmic-3.7.6-lrelease.patch" || die
+		patch -p1 -i "${FILESDIR}"/gmic-3.2.0-system-gmic.patch || die
 		cd -
 		cmake_src_prepare
 	fi
@@ -130,6 +132,7 @@ src_configure() {
 	append-ldflags -L"${WORKDIR}/gmic-${GMIC_COMMIT}_build"
 	mycmakeargs=(
 		-DENABLE_DYNAMIC_LINKING=ON
+		-DENABLE_STRIP=OFF
 		-DENABLE_SYSTEM_GMIC=ON
 		-DGMIC_PATH="${WORKDIR}/gmic/src"
 		-DGMIC_LIB_PATH="${WORKDIR}/gmic-${GMIC_COMMIT}_build"

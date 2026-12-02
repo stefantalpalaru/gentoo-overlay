@@ -2,7 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
-MY_COMMIT="d66745dcf2834aa730111fcbfe78a0677b783b07"
+MY_COMMIT="0790ad00d6f11006ad81eb67485e9b848753f53b"
 
 DESCRIPTION="C++ template image processing toolkit"
 HOMEPAGE="http://cimg.eu/
