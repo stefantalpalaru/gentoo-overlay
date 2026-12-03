@@ -13,5 +13,5 @@ REQUIRED_USE=|| ( cli gimp gui ) gimp? ( png fftw X ) gui? ( png fftw X )
 RESTRICT=mirror network-sandbox
 SLOT=0
 SRC_URI=https://github.com/GreycLab/gmic/archive/d7d9b0f80662f7cfb1271b05e64008acc65a4de2.tar.gz -> gmic-d7d9b0f80662f7cfb1271b05e64008acc65a4de2.gh.tar.gz https://gmic.eu/gmic_stdlib_community410.h gimp? ( https://github.com/GreycLab/gmic-qt/archive/2954d62c16d313fcbe3a4028c6d548f1d9424e70.tar.gz -> gmic-qt-2954d62c16d313fcbe3a4028c6d548f1d9424e70.gh.tar.gz ) gui? ( https://github.com/GreycLab/gmic-qt/archive/2954d62c16d313fcbe3a4028c6d548f1d9424e70.tar.gz -> gmic-qt-2954d62c16d313fcbe3a4028c6d548f1d9424e70.gh.tar.gz )
-_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	cmake	3530055400d05e64deaba3042af30af6	qmake-utils	28f99dba9219112f4785f46ed426a021	shell-completion	42587a281b8b546975e45fad82edcb50
-_md5_=d56217dd1c81e8bef3c7679c6c159b2e
+_eclasses_=cmake	3530055400d05e64deaba3042af30af6	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	qmake-utils	28f99dba9219112f4785f46ed426a021	shell-completion	42587a281b8b546975e45fad82edcb50	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	xdg-utils	42869b3c8d86a70ef3cf75165a395e09
+_md5_=5f7cfe6f8934adcd5c110229edc2a859
