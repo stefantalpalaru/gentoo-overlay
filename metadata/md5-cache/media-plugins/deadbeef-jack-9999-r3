@@ -9,5 +9,5 @@ LICENSE=MIT
 PROPERTIES=live
 RDEPEND=media-sound/deadbeef virtual/jack
 SLOT=0
-_eclasses_=git-r3	e6c2f983e006e805160436c75a0c1562	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5
+_eclasses_=git-r3	989af4eb6ad3debdfcccb7cdedf6fd39	toolchain-funcs	58a918e3a42d0156f010dcfd43725be5
 _md5_=1679df3cd31ae1217c45f07a6af25479

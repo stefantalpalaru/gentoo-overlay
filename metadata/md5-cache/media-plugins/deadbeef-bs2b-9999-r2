@@ -9,5 +9,5 @@ LICENSE=MIT
 PROPERTIES=live
 RDEPEND=media-sound/deadbeef
 SLOT=0
-_eclasses_=git-r3	e6c2f983e006e805160436c75a0c1562
+_eclasses_=git-r3	989af4eb6ad3debdfcccb7cdedf6fd39
 _md5_=86074e647bab5b9bb75a0a985dea7af4
