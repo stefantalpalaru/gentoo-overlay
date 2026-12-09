@@ -94,7 +94,7 @@ DEPEND="
 			dev-python/sympy[${PYTHON_USEDEP}]
 		')
 	)
-	sci-ml/onnx:=[disableStaticReg]
+	>=sci-ml/onnx-1.23.2:=[disableStaticReg]
 	sci-ml/pytorch
 	xnnpack? ( sci-ml/XNNPACK )
 "
@@ -134,7 +134,15 @@ src_prepare() {
 		python_setup
 	fi
 
-	use cuda && cuda_src_prepare_extra
+	if use cuda; then
+		# nvcc is incompatible with GCC LTO; also strip -Werror=* before
+		# cuda_sanitize_extra embeds CXXFLAGS inside double-quoted
+		# --compiler-options, otherwise CMake's CUDA ABI check regex eats
+		# the closing quote.
+		filter-lto
+		filter-flags '-Werror*'
+		cuda_src_prepare_extra
+	fi
 
 	# Workaround for binary drivers.
 	addpredict /dev/ati
@@ -153,13 +161,16 @@ src_configure() {
 	export ROCM_PATH=/usr MIOPEN_PATH=/usr
 	export ROCM_VERSION
 
-	use python && python_setup
 	CMAKE_BUILD_TYPE=$(usex debug RelWithDebInfo Release)
 	CMAKE_INSTALL_PREFIX="${EPREFIX}/usr"
 	CMAKE_TLS_VERIFY=ON
-	PYTHON_EXECUTABLE="/usr/bin/${EPYTHON}"
-	PYTHON_INCLUDE_DIR="$(python_get_includedir)"
-	PYTHON_LIBRARY="$(python_get_library_path)"
+
+	if use python; then
+		python_setup
+		PYTHON_EXECUTABLE="/usr/bin/${EPYTHON}"
+		PYTHON_INCLUDE_DIR="$(python_get_includedir)"
+		PYTHON_LIBRARY="$(python_get_library_path)"
+	fi
 
 	append-cxxflags -Wno-dangling-reference -Wno-c++20-compat
 
@@ -196,7 +207,6 @@ src_configure() {
 		-Donnxruntime_ENABLE_MEMORY_PROFILE=OFF
 		-Donnxruntime_DISABLE_ABSEIL=ON
 		-Donnxruntime_BUILD_FOR_NATIVE_MACHINE=OFF
-		-Donnxruntime_USE_MIMALLOC=OFF
 		-Donnxruntime_BUILD_CSHARP=OFF
 		-Donnxruntime_BUILD_JAVA=OFF
 		-Donnxruntime_BUILD_NODEJS=OFF
@@ -212,7 +222,7 @@ src_configure() {
 		-Donnxruntime_DISABLE_CONTRIB_OPS=OFF
 		-Donnxruntime_DISABLE_ML_OPS=ON
 		-Donnxruntime_DISABLE_RTTI=OFF
-		-Donnxruntime_DISABLE_EXCEPTIONS=$(usex !debug)
+		-Donnxruntime_DISABLE_EXCEPTIONS=OFF
 		-Donnxruntime_MINIMAL_BUILD=OFF
 		-Donnxruntime_EXTENDED_MINIMAL_BUILD=OFF
 		-Donnxruntime_MINIMAL_BUILD_CUSTOM_OPS=OFF
@@ -248,11 +258,11 @@ src_configure() {
 	)
 
 	if use cuda; then
-		local cuda_architectures_real="$(cuda_get_host_native_arch | sed -e 's/$/-real/g' -e 's/;/-real;/g')"
+		local cuda_archs
+		cuda_archs="$(cuda_get_host_native_arch)" || die
 		mycmakeargs+=(
 			-Donnxruntime_CUDA_HOME="${EPREFIX}/opt/cuda"
-			-Donnxruntime_CUDNN_HOME=/usr
-			-DCMAKE_CUDA_ARCHITECTURES="${cuda_architectures_real%%;}"
+			-DCMAKE_CUDA_ARCHITECTURES="${cuda_archs}"
 			-DCMAKE_CUDA_COMPILER="nvcc"
 			#-DCMAKE_CUDA_HOST_COMPILER="$(cuda_gcc)"
 			-DCMAKE_CUDA_FLAGS="-forward-unknown-opts -fno-lto ${NVCCFLAGS}"
