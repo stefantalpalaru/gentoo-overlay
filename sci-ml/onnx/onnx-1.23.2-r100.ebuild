@@ -33,9 +33,13 @@ BDEPEND="
 "
 
 src_prepare() {
-	# Can't use PATCHES in here, because both _src_prepare() wrappers we call
-	# next try to apply them.
-	#eapply "${FILESDIR}/${PN}-1.20.0-don-t-hide-symbols-in-object-files.patch"
+	# 1.23 builds libonnx with hidden visibility and exports only ONNX_API,
+	# hiding ~300 onnx:: symbols needed by shared consumers like onnxruntime.
+	grep -qF 'set_target_properties(onnx PROPERTIES CXX_VISIBILITY_PRESET hidden)' \
+		CMakeLists.txt || die "onnx visibility line not found in CMakeLists.txt"
+	sed -i -e 's/set_target_properties(onnx PROPERTIES CXX_VISIBILITY_PRESET hidden)/set_target_properties(onnx PROPERTIES CXX_VISIBILITY_PRESET default)/' \
+		CMakeLists.txt || die
+
 	cmake_src_prepare
 	distutils-r1_src_prepare
 }
@@ -44,18 +48,21 @@ src_configure() {
 	mycmakeargs=(
 		-DONNX_USE_PROTOBUF_SHARED_LIBS=ON
 		-DONNX_USE_LITE_PROTO=ON
-		-DBUILD_SHARED_LIBS=OFF #incompatible with Python bindings, for some reason
+		-DBUILD_SHARED_LIBS=ON
 		-DONNX_DISABLE_STATIC_REGISTRATION=$(usex disableStaticReg ON OFF)
 	)
 	cmake_src_configure
 }
 
 python_compile() {
+	# 1.23 rejects ONNX_BUILD_PYTHON=ON together with BUILD_SHARED_LIBS=ON;
+	# build the Python extension against a static libonnx while CMake installs
+	# the shared library above.
 	local mycmakeargs=(
-		"${mycmakeargs[@]}"
+		"${mycmakeargs[@]/-DBUILD_SHARED_LIBS=ON/-DBUILD_SHARED_LIBS=OFF}"
 		-Dnanobind_DIR="$(python_get_sitedir)/nanobind/cmake"
 	)
-	rm -rf .setuptools-cmake-build
+	rm -rf .setuptools-cmake-build || die
 	CMAKE_ARGS="${mycmakeargs[@]}" distutils-r1_python_compile
 }
 
