@@ -2,7 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
-LLVM_COMPAT=( {17..22} )
+LLVM_COMPAT=( {17..23} )
 PYTHON_COMPAT=( python3_{10..14} )
 
 inherit llvm-r2 multiprocessing python-any-r1
