@@ -37,8 +37,9 @@ src_prepare() {
 	# hiding ~300 onnx:: symbols needed by shared consumers like onnxruntime.
 	grep -qF 'set_target_properties(onnx PROPERTIES CXX_VISIBILITY_PRESET hidden)' \
 		CMakeLists.txt || die "onnx visibility line not found in CMakeLists.txt"
-	sed -i -e 's/set_target_properties(onnx PROPERTIES CXX_VISIBILITY_PRESET hidden)/set_target_properties(onnx PROPERTIES CXX_VISIBILITY_PRESET default)/' \
-		CMakeLists.txt || die
+	sed \
+		-e 's/set_target_properties(onnx PROPERTIES CXX_VISIBILITY_PRESET hidden)/set_target_properties(onnx PROPERTIES CXX_VISIBILITY_PRESET default)/' \
+		-i CMakeLists.txt || die
 
 	cmake_src_prepare
 	distutils-r1_src_prepare
@@ -62,7 +63,7 @@ python_compile() {
 		"${mycmakeargs[@]/-DBUILD_SHARED_LIBS=ON/-DBUILD_SHARED_LIBS=OFF}"
 		-Dnanobind_DIR="$(python_get_sitedir)/nanobind/cmake"
 	)
-	rm -rf .setuptools-cmake-build || die
+	rm -rf .setuptools-cmake-build
 	CMAKE_ARGS="${mycmakeargs[@]}" distutils-r1_python_compile
 }
 

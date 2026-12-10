@@ -135,12 +135,10 @@ src_prepare() {
 	fi
 
 	if use cuda; then
-		# nvcc is incompatible with GCC LTO; also strip -Werror=* before
-		# cuda_sanitize_extra embeds CXXFLAGS inside double-quoted
-		# --compiler-options, otherwise CMake's CUDA ABI check regex eats
-		# the closing quote.
+		# nvcc is incompatible with GCC LTO; also strip -Werror=*
 		filter-lto
 		filter-flags '-Werror*'
+
 		cuda_src_prepare_extra
 	fi
 
@@ -167,6 +165,7 @@ src_configure() {
 
 	if use python; then
 		python_setup
+
 		PYTHON_EXECUTABLE="/usr/bin/${EPYTHON}"
 		PYTHON_INCLUDE_DIR="$(python_get_includedir)"
 		PYTHON_LIBRARY="$(python_get_library_path)"
