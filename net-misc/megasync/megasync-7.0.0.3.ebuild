@@ -11,7 +11,7 @@ HOMEPAGE="
 	https://github.com/meganz/MEGAsync
 "
 
-MEGA_SDK_REV="7e4519cc1d8c42312444482766b761c899894e6f" # commit of src/MEGASync/mega submodule
+MEGA_SDK_REV="8576e539c973fb718951ce7e0f36025b3f39833b" # commit of src/MEGASync/mega submodule
 MEGA_TAG_SUFFIX="Linux"
 SRC_URI="
 	https://github.com/meganz/MEGAsync/archive/v${PV}_${MEGA_TAG_SUFFIX}.tar.gz -> ${P}.tar.gz
@@ -25,7 +25,6 @@ KEYWORDS="~amd64 ~x86"
 IUSE="dolphin mediainfo nautilus nemo thumbnail thunar"
 RESTRICT="mirror"
 
-# Qt6 issue: https://github.com/meganz/MEGAsync/issues/954
 DEPEND="
 	dev-db/sqlite:3
 	dev-libs/crypto++:=
@@ -33,15 +32,9 @@ DEPEND="
 	dev-libs/libsodium:=
 	dev-libs/libuv:=
 	dev-libs/openssl:0=
-	dev-qt/qtconcurrent:5
-	dev-qt/qtcore:5
-	dev-qt/qtdbus:5
-	dev-qt/qtdeclarative:5
-	dev-qt/qtgui:5
-	dev-qt/qtnetwork:5
-	dev-qt/qtsvg:5
-	dev-qt/qtwidgets:5
-	dev-qt/qtx11extras:5
+	dev-qt/qtbase:6[concurrent,dbus,gui,network,widgets]
+	dev-qt/qtdeclarative:6
+	dev-qt/qtsvg:6
 	net-misc/curl[ssl]
 	virtual/zlib:=
 	x11-libs/libxcb:=
@@ -75,11 +68,9 @@ DEPEND="
 "
 RDEPEND="
 	${DEPEND}
-	dev-qt/qtquickcontrols:5
-	dev-qt/qtquickcontrols2:5
 "
 BDEPEND="
-	dev-qt/linguist-tools:5
+	dev-qt/qttools:6[linguist]
 	virtual/pkgconfig
 	dolphin? ( kde-frameworks/extra-cmake-modules )
 "
