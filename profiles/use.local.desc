@@ -33,6 +33,7 @@ app-crypt/qca:nss - Enable NSS plugin
 app-crypt/qca:pkcs11 - Enable PKCS#11 plugin
 app-crypt/qca:sasl - Enable SASL plugin
 app-crypt/qca:softstore - Enable softstore plugin
+app-text/pandoc-bin:pandoc-symlink - Install pandoc symlink that points to pandoc-bin
 dev-db/postgis:gtk - Build graphical interface for shp2pgsql (shp2pgsql-gui)
 dev-db/postgis:topology - Build topology spatial types and functions
 dev-db/redis:tcmalloc - Use tcmalloc from dev-util/google-perftools for allocations.
