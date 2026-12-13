@@ -8,7 +8,7 @@ app-alternatives/yacc 0-r1: Virtual for yacc (yet another compiler compiler)
 app-arch/libzim 9.8.2: reference implementation for the ZIM archive format
 app-crypt/acme 1.8.0-r201 1.32.0-r2: An implementation of the ACME protocol
 app-crypt/certbot 1.8.0-r202 1.32.0-r4: Let’s Encrypt client to automate deployment of X.509 certificates
-app-crypt/certbot-s3front 0.4.2_p20201118-r7: S3/CloudFront plugin for Let's Encrypt client
+app-crypt/certbot-s3front 5.10.0: S3/CloudFront plugin for Let's Encrypt client
 app-crypt/qca 2.3.12: Qt Cryptographic Architecture (QCA)
 app-emacs/pymacs 0.26-r201: A tool that allows both-side communication beetween Python and Emacs Lisp
 app-emulation/quickemu 4.9.10: Create and run optimised Windows, macOS and Linux desktop virtual machines
