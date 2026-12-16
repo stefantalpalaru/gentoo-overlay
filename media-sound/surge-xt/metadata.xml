@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "http://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>stefantalpalaru@yahoo.com</email>
+		<name>Ștefan Talpalaru</name>
+	</maintainer>
+	<use>
+		<flag name="clap">Build CLAP plugins</flag>
+		<flag name="lv2">Build LV2 plugins</flag>
+		<flag name="standalone">Build standalone programs</flag>
+		<flag name="vst3">Build VST3 plugins</flag>
+	</use>
+</pkgmetadata>

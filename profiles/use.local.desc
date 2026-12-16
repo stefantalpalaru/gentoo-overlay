@@ -451,6 +451,10 @@ media-sound/lmms:libgig - Enables GIG player plugin.
 media-sound/lmms:soundio - Enables libsoundio support.
 media-sound/lmms:stk - Enables STK Mallet plugin.
 media-sound/lmms:vst - Enables the VeSTige plugin to run VST plugins through Wine.
+media-sound/surge-xt:clap - Build CLAP plugins
+media-sound/surge-xt:lv2 - Build LV2 plugins
+media-sound/surge-xt:standalone - Build standalone programs
+media-sound/surge-xt:vst3 - Build VST3 plugins
 media-video/aegisub:uchardet - Enable charset discovery via app-i18n/uchardet
 media-video/vlc:X - Enable support for e.g. fullscreen mode via X and the X C-language binding. It does not build a graphical interface
 media-video/vlc:aom - Enable AV1 encoding/decoding support using media-libs/libaom

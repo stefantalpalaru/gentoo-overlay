@@ -1,0 +1,69 @@
+diff '--color=auto' -ur surge-xt-1.4.0_p20161215.orig/src/CMakeLists.txt surge-xt-1.4.0_p20161215/src/CMakeLists.txt
+--- surge-xt-1.4.0_p20161215.orig/src/CMakeLists.txt	2026-12-16 22:38:42.711491792 +0100
++++ surge-xt-1.4.0_p20161215/src/CMakeLists.txt	2026-12-16 22:39:04.726045819 +0100
+@@ -77,9 +77,7 @@
+ message(STATUS "ALSA/JACK : ALSA=${SURGE_USE_ALSA}  JACK=${SURGE_USE_JACK}")
+ 
+ 
+-set(SURGE_SIMDE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/../libs/simde" CACHE STRING "Path to simde library source tree")
+ add_library(simde INTERFACE)
+-target_include_directories(simde INTERFACE ${SURGE_SIMDE_PATH})
+ add_library(surge::simde ALIAS simde)
+ 
+ add_library(surge-juce INTERFACE)
+diff '--color=auto' -ur surge-xt-1.4.0_p20161215.orig/src/common/CMakeLists.txt surge-xt-1.4.0_p20161215/src/common/CMakeLists.txt
+--- surge-xt-1.4.0_p20161215.orig/src/common/CMakeLists.txt	2026-12-16 22:38:42.705966360 +0100
++++ surge-xt-1.4.0_p20161215/src/common/CMakeLists.txt	2026-12-16 22:39:13.701031944 +0100
+@@ -1,6 +1,8 @@
+ # vi:set sw=2 et:
+ project(surge-common)
+ 
++find_package(PkgConfig REQUIRED)
++
+ # necessary for bindings to know how to operate.
+ if(SURGE_BUILD_RS)
+   set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+@@ -13,7 +15,7 @@
+ set(EURORACK_CLOUDS_IS_CLOUDS TRUE)
+ surge_add_lib_subdirectory(eurorack)
+ surge_add_lib_subdirectory(pffft)
+-surge_add_lib_subdirectory(fmt)
++find_package(fmt)
+ 
+ # Make MTS optional
+ if(NOT SURGE_SKIP_ODDSOUND_MTS)
+@@ -25,18 +27,10 @@
+ endif()
+ 
+ surge_add_lib_subdirectory(tuning-library)
+-surge_add_lib_subdirectory(sqlite-3.23.3)
++find_package(SQLite3)
++add_library(surge::sqlite ALIAS SQLite3::SQLite3)
+ 
+-set(ZSTD_BUILD_STATIC ON)
+-set(ZSTD_BUILD_SHARED OFF)
+-surge_add_lib_subdirectory(zstd)
+-
+-# zstd enables -Wall -Wextra for its own sources, and combined with the -WX this
+-# tree sets globally that makes an unused static function in huf_compress.c a hard
+-# error under clang-cl
+-if(MSVC)
+-  target_compile_options(libzstd_static PRIVATE /WX-)
+-endif()
++pkg_search_module(zstd REQUIRED IMPORTED_TARGET libzstd)
+ 
+ # libs/lua owns the backend choice and always exports surge::lua with the right
+ # HAS_LUA value, including when Lua is disabled. See SURGE_LUA_IMPL in its README.
+@@ -358,9 +352,9 @@
+ add_library(surge::${PROJECT_NAME} ALIAS ${PROJECT_NAME})
+ target_link_libraries(${PROJECT_NAME}
+   PUBLIC
+-  fmt
++  fmt::fmt
+   pffft
+-  libzstd_static
++  PkgConfig::zstd
+   surge::airwindows
+   surge::binn
+   surge::eurorack
+Only in surge-xt-1.4.0_p20161215/src/common: CMakeLists.txt.orig

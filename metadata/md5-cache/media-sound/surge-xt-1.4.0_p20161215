@@ -1,0 +1,18 @@
+BDEPEND=app-alternatives/ninja >=dev-build/cmake-3.28.5 >=dev-vcs/git-1.8.2.1[curl]
+DEFINED_PHASES=compile configure install postinst postrm preinst prepare test unpack
+DEPEND=alsa? ( media-libs/alsa-lib:= ) app-arch/zstd:= dev-db/sqlite:= dev-libs/libfmt:= dev-libs/simde media-libs/fontconfig:= media-libs/freetype:= x11-libs/libX11 x11-libs/libXau x11-libs/libXcursor x11-libs/libXdmcp x11-libs/libXext x11-libs/libXfixes x11-libs/libXinerama x11-libs/libXrandr x11-libs/libXrender x11-libs/libxcb
+DESCRIPTION=Free and open source hybrid synthesizer
+EAPI=8
+HOMEPAGE=https://surge-synth-team.org/surge-xt/ https://github.com/surge-synthesizer/surge
+IDEPEND=dev-util/desktop-file-utils x11-misc/shared-mime-info
+INHERIT=cmake flag-o-matic git-r3 xdg
+IUSE=+alsa clap jack lto lv2 +standalone test vst3
+KEYWORDS=~amd64 ~arm64
+LICENSE=GPL-3
+PROPERTIES=live
+RDEPEND=alsa? ( media-libs/alsa-lib:= ) app-arch/zstd:= dev-db/sqlite:= dev-libs/libfmt:= dev-libs/simde media-libs/fontconfig:= media-libs/freetype:= x11-libs/libX11 x11-libs/libXau x11-libs/libXcursor x11-libs/libXdmcp x11-libs/libXext x11-libs/libXfixes x11-libs/libXinerama x11-libs/libXrandr x11-libs/libXrender x11-libs/libxcb
+REQUIRED_USE=|| ( clap lv2 standalone vst3 )
+RESTRICT=!test? ( test )
+SLOT=0
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	flag-o-matic	fd3558f73f6503093adee69adf41020d	multiprocessing	45d0620f25c2f063ad6276ecd9ed9399	ninja-utils	d063ea1900a793f93eb095010d6d9156	xdg-utils	42869b3c8d86a70ef3cf75165a395e09	cmake	3530055400d05e64deaba3042af30af6	git-r3	989af4eb6ad3debdfcccb7cdedf6fd39	xdg	3ef49a87c52c8b77c476351195dfe575
+_md5_=6a378b1138b42127f3710fc3f18c144d
