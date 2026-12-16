@@ -28,7 +28,7 @@ if [[ ${PV} == *9999* ]]; then
 	EGIT_REPO_URI="https://github.com/OSGeo/grass.git"
 else
 	MY_P="${P/_rc/RC}"
-	SRC_URI="https://grass.osgeo.org/${MY_PM}/source/${MY_P}.tar.gz"
+	SRC_URI="https://github.com/OSGeo/grass/archive/refs/tags/${PV}.tar.gz -> ${P}.tar.gz"
 	if [[ ${PV} != *_rc* ]] ; then
 		KEYWORDS="~amd64 ~ppc ~x86"
 	fi
@@ -173,6 +173,7 @@ src_configure() {
 	filter-lto
 
 	local mycmakeargs=(
+		-DLAPACKE_PKGCONFIG=lapacke-reference
 		-DWITH_X11=$(usex X)
 		-DWITH_OPENGL=$(usex opengl)
 		-DWITH_CAIRO=$(usex X)
