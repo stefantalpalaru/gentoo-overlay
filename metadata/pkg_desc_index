@@ -855,7 +855,7 @@ dev-qt/qtxml 5.15.19: Implementation of SAX and DOM for the Qt5 framework
 dev-qt/qtxmlpatterns 5.15.19: XPath, XQuery, XSLT, and XML Schema validation library for the Qt5 framework
 dev-util/exercism 3.5.9: Command line client for https://exercism.io
 dev-util/gotags 1.4.1-r2: ctags-compatible tag generator for Go
-dev-util/nvidia-cuda-toolkit 12.9.2 13.5.0: NVIDIA CUDA Toolkit (compiler and friends)
+dev-util/nvidia-cuda-toolkit 12.9.2 13.5.1: NVIDIA CUDA Toolkit (compiler and friends)
 dev-util/shadowman 5-r100: Unified compiler shadow link directory updater
 dev-util/tla-toolbox-bin 1.8.0.202612160221: IDE for TLA+
 dev-vcs/bzr 2.7.1_pre-r4: Bazaar is a next generation distributed version control system
@@ -1020,7 +1020,7 @@ sci-misc/opengrm-ngram 1.3.16: n-gram language models encoded as weighted finite
 sci-ml/FBGEMM 2025.04.27-r2: Facebook GEneral Matrix Multiplication
 sci-ml/cudnn-frontend 1.35.1-r1: A c++ wrapper for the cudnn backend API
 sci-ml/onnx 1.23.2-r101: Open Neural Network Exchange (ONNX)
-sci-ml/pytorch 2.15.0-r101: Tensors and Dynamic neural networks in Python with strong GPU acceleration
+sci-ml/pytorch 2.16.0-r100: Tensors and Dynamic neural networks in Python with strong GPU acceleration
 sci-ml/tensorpipe 2022.05.13-r100: provides a tensor-aware channel
 sci-ml/torchcodec 1.0.0-r100: Media decoding and encoding for PyTorch: videos, images, and audio
 sci-ml/torchvision 0.29.2-r100: Datasets, transforms and models to specific to computer vision

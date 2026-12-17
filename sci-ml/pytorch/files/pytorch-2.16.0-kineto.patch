@@ -1,6 +1,6 @@
-diff '--color=auto' -ur pytorch-v2.13.0.orig/third_party/kineto/libkineto/CMakeLists.txt pytorch-v2.13.0/third_party/kineto/libkineto/CMakeLists.txt
---- pytorch-v2.13.0.orig/third_party/kineto/libkineto/CMakeLists.txt	2026-07-08 20:57:07.050256279 +0200
-+++ pytorch-v2.13.0/third_party/kineto/libkineto/CMakeLists.txt	2026-07-08 20:59:07.235954887 +0200
+diff '--color=auto' -ur pytorch-v2.13.0.orig/torch/csrc/profiler/kineto/libkineto/CMakeLists.txt pytorch-v2.13.0/torch/csrc/profiler/kineto/libkineto/CMakeLists.txt
+--- pytorch-v2.13.0.orig/torch/csrc/profiler/kineto/libkineto/CMakeLists.txt	2026-07-08 20:57:07.050256279 +0200
++++ pytorch-v2.13.0/torch/csrc/profiler/kineto/libkineto/CMakeLists.txt	2026-07-08 20:59:07.235954887 +0200
 @@ -222,7 +222,7 @@
  set(IPCFABRIC_INCLUDE_DIR "${DYNOLOG_INCLUDE_DIR}/dynolog/src/ipcfabric/")
  add_subdirectory("${IPCFABRIC_INCLUDE_DIR}")
@@ -25,9 +25,9 @@ diff '--color=auto' -ur pytorch-v2.13.0.orig/third_party/kineto/libkineto/CMakeL
  
  if(KINETO_LIBRARY_TYPE STREQUAL "static")
    set(BUILD_SHARED_LIBS OFF)
-diff '--color=auto' -ur pytorch-v2.13.0.orig/third_party/kineto/libkineto/src/ApproximateClock.h pytorch-v2.13.0/third_party/kineto/libkineto/src/ApproximateClock.h
---- pytorch-v2.13.0.orig/third_party/kineto/libkineto/src/ApproximateClock.h	2026-07-08 19:44:32.000000000 +0200
-+++ pytorch-v2.13.0/third_party/kineto/libkineto/src/ApproximateClock.h	2026-07-08 20:59:48.783850714 +0200
+diff '--color=auto' -ur pytorch-v2.13.0.orig/torch/csrc/profiler/kineto/libkineto/src/ApproximateClock.h pytorch-v2.13.0/torch/csrc/profiler/kineto/libkineto/src/ApproximateClock.h
+--- pytorch-v2.13.0.orig/torch/csrc/profiler/kineto/libkineto/src/ApproximateClock.h	2026-07-08 19:44:32.000000000 +0200
++++ pytorch-v2.13.0/torch/csrc/profiler/kineto/libkineto/src/ApproximateClock.h	2026-07-08 20:59:48.783850714 +0200
 @@ -10,6 +10,7 @@
  
  #pragma once

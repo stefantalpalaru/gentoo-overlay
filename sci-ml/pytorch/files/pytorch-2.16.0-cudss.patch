@@ -1,0 +1,12 @@
+diff '--color=auto' -ur pytorch-v2.16.0.orig/aten/src/ATen/native/sparse/cuda/SparseCsrTensorMath.cu pytorch-v2.16.0/aten/src/ATen/native/sparse/cuda/SparseCsrTensorMath.cu
+--- pytorch-v2.16.0.orig/aten/src/ATen/native/sparse/cuda/SparseCsrTensorMath.cu	2026-12-17 18:13:06.000000000 +0100
++++ pytorch-v2.16.0/aten/src/ATen/native/sparse/cuda/SparseCsrTensorMath.cu	2026-12-17 19:48:44.715388618 +0100
+@@ -772,7 +772,7 @@
+     TORCH_CUDSS_CHECK(cudssMatrixCreateCsr(
+         &A_mt, A.size(0), A.size(1), A._nnz(),
+         const_cast<int*>(rowOffsets),
+-        const_cast<int*>(rowOffsets + crow.size(0)),
++        nullptr,
+         const_cast<int*>(colIndices), const_cast<scalar_t*>(values_ptr),
+         CUDA_R_32I, CUDA_R_TYP, CUDSS_MTYPE_GENERAL, CUDSS_MVIEW_FULL,
+         CUDSS_BASE_ZERO));

@@ -16,7 +16,6 @@
 		<flag name="mimalloc">Use <pkg>dev-libs/mimalloc</pkg> as replacement for system malloc</flag>
 		<flag name="mkl">Use <pkg>sci-libs/mkl</pkg> for blas, lapack and sparse blas routines</flag>
 		<flag name="nccl">Use NCCL with CUDA or <pkg>dev-libs/rccl</pkg> (NCCL compatible) with ROCm for distributed operations</flag>
-		<flag name="nnpack">Use NNPACK</flag>
 		<flag name="numpy">Add support for math operations through numpy</flag>
 		<flag name="onednn">Use oneDNN</flag>
 		<flag name="openblas">Use <pkg>sci-libs/openblas</pkg> for blas routines</flag>
