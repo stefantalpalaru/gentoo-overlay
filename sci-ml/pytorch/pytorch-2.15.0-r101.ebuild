@@ -281,6 +281,9 @@ src_configure() {
 		ewarn "or by running /opt/cuda/extras/demo_suite/deviceQuery | grep 'CUDA Capability'"
 	fi
 
+	# https://bugs.gentoo.org/988698
+	local CMAKE_BUILD_TYPE=$(usex debug Debug Release)
+
 	local mycmakeargs=(
 		-DBUILD_CUSTOM_PROTOBUF=OFF
 		-DBUILD_SHARED_LIBS=ON
