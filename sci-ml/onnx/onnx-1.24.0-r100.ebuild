@@ -5,7 +5,7 @@ EAPI=8
 DISTUTILS_UPSTREAM_PEP517=standalone
 DISTUTILS_USE_PEP517=scikit-build-core
 DISTUTILS_EXT=1
-PYTHON_COMPAT=( python3_{11..14} )
+PYTHON_COMPAT=( python3_{11..15} )
 inherit distutils-r1 cmake
 
 DESCRIPTION="Open Neural Network Exchange (ONNX)"
@@ -25,7 +25,6 @@ RDEPEND="
 	dev-python/ml-dtypes[$PYTHON_USEDEP]
 	dev-python/numpy[${PYTHON_USEDEP}]
 	dev-python/protobuf[${PYTHON_USEDEP}]
-	dev-python/typing-extensions[$PYTHON_USEDEP]
 "
 DEPEND="${RDEPEND}"
 BDEPEND="
