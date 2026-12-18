@@ -119,6 +119,7 @@ BDEPEND="
 
 PATCHES=(
 	"${FILESDIR}"/qgis-4.0.0-opencl.patch
+	"${FILESDIR}"/qgis-4.4.1-pyqt6.patch
 )
 
 src_prepare() {
@@ -166,6 +167,7 @@ src_configure() {
 		-DWITH_QTSERIALPORT=$(usex serial)
 		-Dprotobuf_MODULE_COMPATIBLE=ON
 		-DWITH_QTWEBENGINE=$(usex webengine)
+		-DREQUIRE_SIP_QMAP_INT_INT_CONVERSION=OFF
 	)
 
 	# We list all supported versions *by upstream for this version*
