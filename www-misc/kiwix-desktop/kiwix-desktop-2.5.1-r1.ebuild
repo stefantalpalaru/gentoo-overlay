@@ -21,7 +21,7 @@ RDEPEND="
 	dev-qt/qtsvg:6
 	dev-qt/qtwebchannel:6
 	dev-qt/qtwebengine:6[widgets]
-	>=www-misc/libkiwix-14.0.0:=
+	www-misc/libkiwix:0/14=
 "
 DEPEND="${RDEPEND}"
 
