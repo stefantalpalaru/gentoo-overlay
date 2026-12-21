@@ -1,0 +1,14 @@
+BDEPEND=|| ( app-arch/rpm2targz )
+DEFINED_PHASES=install unpack
+DEPEND=!dev-vcs/git-annex
+DESCRIPTION=manage files with Git, without checking their contents into Git
+EAPI=8
+HOMEPAGE=https://git-annex.branchable.com/
+INHERIT=bash-completion-r1 desktop rpm
+KEYWORDS=~amd64 ~arm64 ~x86
+LICENSE=AGPL-3
+RESTRICT=mirror
+SLOT=0
+SRC_URI=amd64? ( https://downloads.kitenet.net/git-annex/linux/current/rpms/git-annex-standalone-10.20261221-1.x86_64.rpm ) arm64? ( https://downloads.kitenet.net/git-annex/linux/current/rpms/git-annex-standalone-10.20261221-1.aarch64.rpm ) x86? ( https://downloads.kitenet.net/git-annex/linux/current/rpms/git-annex-standalone-10.20261221-1.i386.rpm )
+_eclasses_=toolchain-funcs	58a918e3a42d0156f010dcfd43725be5	shell-completion	42587a281b8b546975e45fad82edcb50	bash-completion-r1	4386cfb12ede6cd8f0c1987d2e88da5f	desktop	e447b5f77146d69797e9f03ff177f3f1	eapi9-pipestatus	d2c134036ac31c3085aebc9147f572bd	estack	c61c368a76fdf3a82fdf8dbaebea3804	rpm	716d8645cb3f94e78951eda6c33e0546
+_md5_=5a5cfe529a8a1b7285ae00865bd9a42d
