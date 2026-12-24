@@ -8,5 +8,5 @@ LICENSE=MIT
 RDEPEND=x11-libs/gtk+:3
 RESTRICT=mirror
 SLOT=0
-SRC_URI=https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/TLAToolbox-1.8.0-linux.gtk.x86_64.zip -> tla-toolbox-bin-1.8.0.202612240059.zip
+SRC_URI=https://github.com/tlaplus/tlaplus/releases/download/v1.8.0/TLAToolbox-1.8.0-linux.gtk.x86_64.zip -> tla-toolbox-bin-1.8.0.202612241917.zip
 _md5_=660404d8c0b37a200ae3906cdce09aa1
