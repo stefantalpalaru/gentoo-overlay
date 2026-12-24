@@ -10,10 +10,10 @@ HOMEPAGE="https://lamport.azurewebsites.net/tla/toolbox.html
 	https://github.com/tlaplus/tlaplus"
 SRC_URI="https://github.com/tlaplus/tlaplus/releases/download/v${MY_PV}/TLAToolbox-${MY_PV}-linux.gtk.x86_64.zip -> ${P}.zip"
 S="${WORKDIR}/toolbox"
-
 LICENSE="MIT"
 SLOT="0"
 KEYWORDS="~amd64"
+RESTRICT="mirror"
 
 RDEPEND="${DEPEND}
 	x11-libs/gtk+:3
