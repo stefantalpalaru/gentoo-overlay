@@ -1,0 +1,11 @@
+BDEPEND=app-arch/unzip
+DEFINED_PHASES=install unpack
+DESCRIPTION=IDE for TLA+
+EAPI=8
+HOMEPAGE=https://lamport.azurewebsites.net/tla/toolbox.html https://github.com/tlaplus/tlaplus
+KEYWORDS=~amd64
+LICENSE=MIT
+RDEPEND=x11-libs/gtk+:3
+RESTRICT=mirror network-sandbox
+SLOT=0
+_md5_=bcb17069aa348d43225c8f5ac327e46c
