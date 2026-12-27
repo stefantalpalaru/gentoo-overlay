@@ -7,35 +7,44 @@ inherit bash-completion-r1 desktop rpm
 
 # Binary only distribution
 QA_PREBUILT="*"
-MY_PV="$(ver_rs 2 -)"
 
 DESCRIPTION="manage files with Git, without checking their contents into Git"
 HOMEPAGE="https://git-annex.branchable.com/"
-# (updated / links broken - every Monday evening, around 18:00 UTC)
-SRC_URI="
-	amd64? ( https://downloads.kitenet.net/git-annex/linux/current/rpms/git-annex-standalone-${MY_PV}.x86_64.rpm )
-	arm64? ( https://downloads.kitenet.net/git-annex/linux/current/rpms/git-annex-standalone-${MY_PV}.aarch64.rpm )
-	x86? ( https://downloads.kitenet.net/git-annex/linux/current/rpms/git-annex-standalone-${MY_PV}.i386.rpm )
-"
 S=${WORKDIR}
 LICENSE="AGPL-3"
 SLOT="0"
 KEYWORDS="~amd64 ~arm64 ~x86"
-RESTRICT="mirror"
+RESTRICT="mirror network-sandbox"
 
 DEPEND="
 	!dev-vcs/git-annex
 "
 
+src_unpack() {
+	local archive=${WORKDIR}/${P}.tar.gz
+
+	local my_src_uri
+	if use amd64; then
+		my_src_uri="https://downloads.kitenet.net/git-annex/linux/current/git-annex-standalone-amd64.tar.gz"
+	elif use arm64; then
+		my_src_uri="https://downloads.kitenet.net/git-annex/linux/current/git-annex-standalone-arm64.tar.gz"
+	elif use x86; then
+		my_src_uri="https://downloads.kitenet.net/git-annex/linux/current/git-annex-standalone-i386.tar.gz"
+	fi
+
+	wget -O "${archive}" "${my_src_uri}" || die
+	unpack "${archive}" || die
+}
+
 src_install() {
 	insinto /usr/lib
 	# "doins" strips executable permissions
-	cp -a usr/lib/git-annex.linux "${ED}"/usr/lib
+	cp -a git-annex.linux "${ED}"/usr/lib || die
 
 	newbashcomp "${FILESDIR}"/git-annex.bash git-annex
 
 	doicon "${FILESDIR}"/git-annex.xpm
-	make_desktop_entry "git-annex webapp" "git-annex" git-annex.xpm "Office"
+	make_desktop_entry "git-annex webapp" "git-annex" git-annex.linux/git-annex.xpm "Office"
 
 	dosym ../lib/git-annex.linux/git-annex /usr/bin/git-annex
 	dosym ../lib/git-annex.linux/git-annex-shell /usr/bin/git-annex-shell
