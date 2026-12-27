@@ -860,7 +860,7 @@ dev-util/nvidia-cuda-toolkit 12.9.2 13.5.1: NVIDIA CUDA Toolkit (compiler and fr
 dev-util/shadowman 5-r100: Unified compiler shadow link directory updater
 dev-util/tla-toolbox-bin 9999: IDE for TLA+
 dev-vcs/bzr 2.7.1_pre-r4: Bazaar is a next generation distributed version control system
-dev-vcs/git-annex-bin 10.20261221.1: manage files with Git, without checking their contents into Git
+dev-vcs/git-annex-bin 9999: manage files with Git, without checking their contents into Git
 dev-vcs/hg-fast-export 260405-r1: mercurial to git converter using git-fast-import
 games-emulation/dbgl-bin 0.99: DOSBox Game Launcher
 games-emulation/rpcs3 9999-r19: PlayStation 3 emulator
@@ -1028,7 +1028,7 @@ sci-ml/torchcodec 1.0.0-r100: Media decoding and encoding for PyTorch: videos, i
 sci-ml/torchvision 0.29.2-r100: Datasets, transforms and models to specific to computer vision
 sys-apps/memtest86-bin 11.2.2000: Stand alone memory testing software for x86 EFI hardware
 sys-apps/udevil 0.4.4-r7: Mount and unmount removable devices without a password
-sys-auth/oath-toolkit 2.6.15: Toolkit for using one-time password authentication with HOTP/TOTP algorithms
+sys-auth/oath-toolkit 2.6.16: Toolkit for using one-time password authentication with HOTP/TOTP algorithms
 sys-auth/polkit-qt 0.200.0: Qt wrapper around polkit-1 client libraries
 sys-devel/bison 2.7.1-r4: A general-purpose (yacc-compatible) parser generator
 sys-devel/flamegraph 1.0-r2: stack trace visualizer
