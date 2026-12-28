@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE pkgmetadata SYSTEM "https://www.gentoo.org/dtd/metadata.dtd">
+<pkgmetadata>
+	<maintainer type="person">
+		<email>stefantalpalaru@yahoo.com</email>
+		<name>Ștefan Talpalaru</name>
+	</maintainer>
+	<upstream>
+		<remote-id type="github">AOMediaCodec/SVT-AV2</remote-id>
+	</upstream>
+	<use>
+		<flag name="lto">Build with link-time optimizations (LTO)</flag>
+		<flag name="pgo">Build with profile guided optimizations (PGO)</flag>
+		<flag name="ssp">Build with -fstack-protector-strong</flag>
+	</use>
+</pkgmetadata>
