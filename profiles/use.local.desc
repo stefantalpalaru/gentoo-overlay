@@ -323,6 +323,9 @@ media-gfx/openvdb:nanovdb - A lightweight, header only, and GPU friendly version
 media-gfx/openvdb:numpy - Build pyopenvdb with support for dev-python/numpy
 media-gfx/openvdb:pdal - Enable support for PDAL for point clouds via sci-libs/pdal
 media-gfx/openvdb:utils - Build utility binaries
+media-libs/dav1d:10bit - Add support for building 10-bit and 12-bit AV1.
+media-libs/dav1d:8bit - Add support for decoding 8-bit AV1.
+media-libs/dav1d:xxhash - Enable dev-libs/xxhash support for hashing muxer
 media-libs/libavif:aom - Enable support for the AOM codec encoding and decoding
 media-libs/libavif:dav1d - Enable support for the dav1d codec decoding
 media-libs/libavif:extras - Build extra apps (avifenc, avifdec) and test files
