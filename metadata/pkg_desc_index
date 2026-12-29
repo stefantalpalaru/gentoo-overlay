@@ -903,7 +903,7 @@ media-libs/dav1d 1.6.0-r100: dav1d is an AV1 Decoder
 media-libs/dav2d 0.0.1-r100: dav2d is an AV2 Decoder
 media-libs/draco 1.5.9: 3D mesh and point-cloud compression library
 media-libs/hydrogen-drumkits 1.2.3-r1: free drumkits for hydrogen
-media-libs/jasper 4.2.9 4.3.0 9999-r4: Implementation of the codec specified in the JPEG-2000 Part-1 standard
+media-libs/jasper 4.2.9 4.3.1 9999-r4: Implementation of the codec specified in the JPEG-2000 Part-1 standard
 media-libs/libaom 3.15.3: Alliance for Open Media AV1 Codec SDK
 media-libs/libavif 1.4.2: Library for encoding and decoding .avif files
 media-libs/libextractor 1.9-r6: Library to extract metadata from files of arbitrary type
