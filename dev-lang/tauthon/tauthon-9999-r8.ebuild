@@ -88,7 +88,7 @@ src_prepare() {
 	rm -r Modules/zlib || die
 
 	local PATCHES=(
-		"${FILESDIR}"/patches/0003_all_libdir-r1.patch
+		"${FILESDIR}"/patches/0003_all_libdir-r2.patch
 		"${FILESDIR}"/patches/0010-use_pyxml.patch
 	)
 
