@@ -62,7 +62,6 @@ PATCHES=(
 	"${FILESDIR}"/rpcs3-9999-r8-tests.patch
 	"${FILESDIR}"/rpcs3-9999-gcc-15.patch
 	"${FILESDIR}"/rpcs3-9999-rtmidi.patch
-	"${FILESDIR}"/rpcs3-9999-llvm-version.patch
 )
 
 src_prepare() {
