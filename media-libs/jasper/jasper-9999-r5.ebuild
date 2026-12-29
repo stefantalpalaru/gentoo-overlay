@@ -1,4 +1,4 @@
-# Copyright 1999-2025 Gentoo Authors
+# Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
@@ -10,7 +10,7 @@ HOMEPAGE="https://www.ece.uvic.ca/~frodo/jasper/
 	https://github.com/jasper-software/jasper"
 EGIT_REPO_URI="https://github.com/jasper-software/jasper.git"
 LICENSE="JasPer2.0"
-SLOT="0/7"
+SLOT="0/8"
 IUSE="jpeg opengl"
 
 RDEPEND="
@@ -37,6 +37,8 @@ multilib_src_configure() {
 		-DJAS_ENABLE_MSAN=OFF
 		-DJAS_ENABLE_SHARED=ON
 		-DJAS_ENABLE_DOC=OFF
+		-DJAS_ENABLE_LIBHEIF=OFF
+		-DJAS_INCLUDE_HEIC_CODEC=OFF
 
 		# JPEG
 		-DJAS_ENABLE_LIBJPEG=$(usex jpeg)
