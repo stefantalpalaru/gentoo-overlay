@@ -889,7 +889,7 @@ media-gfx/displaycal 3.8.9.3-r5: Display calibration and characterization powere
 media-gfx/exiv2 0.27.6-r2: EXIF, IPTC and XMP metadata C++ library and command line utility
 media-gfx/fbcat 0.5.2-r1: utility that takes a screenshot using the framebuffer device
 media-gfx/gifsicle 9999-r2: Create, manipulate, and optimize GIF images and animations
-media-gfx/gmic 4.1.0-r100: GREYC's Magic Image Converter
+media-gfx/gmic 4.1.2-r100: GREYC's Magic Image Converter
 media-gfx/imagemagick 7.1.2.39: A collection of tools and libraries for many image formats
 media-gfx/inkscape 1.4.4-r4: SVG based generic vector-drawing program
 media-gfx/opencomic-bin 2.0.2: Comic and Manga reader, written with Node.js and using Electron
@@ -898,7 +898,7 @@ media-gfx/openvdb 13.2.0-r1 14.0.0: Library for the efficient manipulation of vo
 media-gfx/scantailor-advanced 1.2.1: Interactive post-processing tool for scanned pages
 media-gfx/yomikiru-bin 2.25.1: manga, manhwa, comic, and novel reader for desktop
 media-gfx/zart 3.2.2_p20231127-r3: G'MIC GUI for video streams
-media-libs/cimg 4.1.0-r100: C++ template image processing toolkit
+media-libs/cimg 4.1.2-r100: C++ template image processing toolkit
 media-libs/dav1d 1.6.0-r100: dav1d is an AV1 Decoder
 media-libs/dav2d 0.0.1-r100: dav2d is an AV2 Decoder
 media-libs/draco 1.5.9: 3D mesh and point-cloud compression library

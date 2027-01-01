@@ -7,5 +7,5 @@ KEYWORDS=~amd64 ~arm64 ~x86
 LICENSE=CeCILL-2 CeCILL-C
 RESTRICT=mirror
 SLOT=0
-SRC_URI=https://github.com/GreycLab/CImg/archive/0790ad00d6f11006ad81eb67485e9b848753f53b.tar.gz -> cimg-0790ad00d6f11006ad81eb67485e9b848753f53b.gh.tar.gz
-_md5_=e8cc60dd5f39d269497feea4a1ba560b
+SRC_URI=https://github.com/GreycLab/CImg/archive/f82bfc116045eb7f2ede08df3fcf39c663fca71c.tar.gz -> cimg-f82bfc116045eb7f2ede08df3fcf39c663fca71c.gh.tar.gz
+_md5_=7eabaa66321d71cf15cc9d582e8e8521

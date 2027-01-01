@@ -1,8 +1,8 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
-MY_COMMIT="0790ad00d6f11006ad81eb67485e9b848753f53b"
+MY_COMMIT="f82bfc116045eb7f2ede08df3fcf39c663fca71c"
 
 DESCRIPTION="C++ template image processing toolkit"
 HOMEPAGE="http://cimg.eu/

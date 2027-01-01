@@ -1,11 +1,11 @@
-# Copyright 1999-2026 Gentoo Authors
+# Copyright 1999-2027 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 
 EAPI=8
 CMAKE_MAKEFILE_GENERATOR="emake"
 CMAKE_BUILD_TYPE=Release
-GMIC_COMMIT="d7d9b0f80662f7cfb1271b05e64008acc65a4de2"
-GMIC_QT_COMMIT="2954d62c16d313fcbe3a4028c6d548f1d9424e70"
+GMIC_COMMIT="db28f1b31cc19ca4d1e23230f1d384dcecccb1ec"
+GMIC_QT_COMMIT="35983367548fd29fb735502cb949544c9d33bbbc"
 GMIC_QT_URI="https://github.com/GreycLab/gmic-qt/archive/${GMIC_QT_COMMIT}.tar.gz -> gmic-qt-${GMIC_QT_COMMIT}.gh.tar.gz"
 
 inherit cmake flag-o-matic qmake-utils shell-completion toolchain-funcs
